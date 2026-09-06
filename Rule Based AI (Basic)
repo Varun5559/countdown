@@ -1,0 +1,79 @@
+#Rule Based AI Python ChatBot
+
+import datetime
+import time
+
+name= input("Swagat h, Enter Your Name: ")
+presentHour= datetime.datetime.now().hour
+
+if 5 <= presentHour <= 11:
+    print("Good Morning,", name)
+elif 11 <= presentHour <= 17:
+    print("Good Afternoon,", name)
+elif 17 <= presentHour <= 20:
+    print("Good Evening,", name)
+else:
+    print("Good Night,", name)
+
+
+
+print("Namaste! Welcome to your ChatBot")
+print("You can ask me basic question, Type 'bye' to exit from the bot ")
+
+# Chatbot Memory Creation [ dictionary of responses ]
+
+responses = {
+    #Basic Conversation
+    "hello": "Hi, WELCOME. How can I help you?",
+    "hi": "Hi! Nice to meet you.",
+    "how are you": "I am very fine. Thanks you",
+    "who are you": "I am SMART AI chatbot",
+    "what is your name": "I am your Python chatbot.",
+    "motivate me": "keep going. Every bug of your project makes you a better developer",
+    "how old are you": "I don't have an age. I am a computer program!",
+    "where are you from": "I live inside this Python program!",
+    "happy": "Great to hear that",
+    "bye": "Goodbye! Have a great day!",
+    "thank you": "You're welcome! Happy to help.",
+    "thanks": "You're most welcome!",
+
+
+    #Student / College
+    "what is ai": "AI stands for Artificial Intelligence. It enables computers to perform tasks that normally require human intelligence.",
+    "what is cse": "CSE stands for Computer Science and Engineering.",
+    "what is programming": "Programming is the process of giving instructions to a computer.",
+    "what is python": "Python is a popular, easy-to-learn programming language.",
+    "what is c++": "C++ is a powerful programming language commonly used for software and competitive programming.",
+    "what is an algorithm": "An algorithm is a step-by-step procedure used to solve a problem.",
+    "what is data structure": "A data structure is a way of organizing and storing data efficiently."
+    "why is programming important" "Programming helps us solve problems and create software and applications.",
+    "what is a variable": "A variable is a name used to store a value in a program.",
+    "what is a loop": "A loop repeats a block of code multiple times.",
+    "what is an array": "An array stores multiple values of the same type in a sequence.",
+    "what is a function": "A function is a reusable block of code that performs a specific task.",
+    "what is a class": "A class is a blueprint for creating objects in object-oriented programming.",
+    "what is an object": "An object is an instance of a class.",
+} 
+
+# Method/Function to get respnse of ChatBot
+
+def getResponseOfBot(userQuestion):
+    userQestion= userQuestion.lower()
+    for eachkey in responses:
+        if eachkey in userQuestion:
+            return responses[eachkey]
+
+    return "I am not able to tell that yet. Mai jald hi ye sikh lunga"   
+
+
+# Take user input
+
+
+while True:
+
+    userInput= input("Please ask your question:")
+    reply= getResponseOfBot(userInput)
+    print("Bot Respnse :", reply)
+
+    if "bye" in userInput.lower():
+        break
